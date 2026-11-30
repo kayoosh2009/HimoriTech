@@ -15,7 +15,7 @@
         {
           "id": "himori-sidebar",
           "title": "Himori",
-          "icon": "$(sparkle)"
+          "icon": "media/logo.png"
         }
       ]
     },

@@ -7,7 +7,6 @@
     "vscode": "^1.85.0"
   },
   "categories": ["Other"],
-  "activationEvents": ["onView:himori.chatView"],
   "main": "./out/extension.js",
   "contributes": {
     "viewsContainers": {
@@ -24,7 +23,8 @@
         {
           "type": "webview",
           "id": "himori.chatView",
-          "name": "Himori Chat"
+          "name": "Himori Chat",
+          "icon": "media/logo.svg"
         }
       ]
     },

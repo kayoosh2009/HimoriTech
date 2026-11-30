@@ -9,7 +9,7 @@ pub async fn ask_gemini(
     stuck_level: u8,
 ) -> Result<String, String> {
     let url = format!(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={}",
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={}",
         api_key
     );
 

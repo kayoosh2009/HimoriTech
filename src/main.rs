@@ -14,6 +14,7 @@ struct AskRequest {
     question: String,
     mentor_language: String, // e.g., "Russian", "English", "Japanese"
     api_key: Option<String>, // User's Google AI Studio key
+    model: Option<String>,   // e.g., "gemini-3.8-flash"
     // 0 = Socratic review, 1+ = Adaptive mini-example
     stuck_level: Option<u8>,
 }
@@ -56,8 +57,10 @@ async fn ask_himori(Json(payload): Json<AskRequest>) -> Json<AskResponse> {
     let feedback = if api_key.is_empty() {
         "Oops! Please provide your Google AI Studio API key in settings.".to_string()
     } else {
+        let model = payload.model.as_deref().unwrap_or("gemini-3.8-flash");
         himori::ask_gemini(
             &api_key,
+            model,
             &payload.code,
             &payload.language,
             &payload.question,

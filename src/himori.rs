@@ -2,6 +2,7 @@ use serde_json::{json, Value};
 
 pub async fn ask_gemini(
     api_key: &str,
+    model: &str,
     code: &str,
     prog_lang: &str,
     question: &str,
@@ -9,8 +10,8 @@ pub async fn ask_gemini(
     stuck_level: u8,
 ) -> Result<String, String> {
     let url = format!(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={}",
-        api_key
+        "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent?key={}",
+        model, api_key
     );
 
     let mode_instruction = if stuck_level > 0 {

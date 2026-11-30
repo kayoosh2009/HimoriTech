@@ -1,6 +1,6 @@
 # Rust
-/target/
-**/*.rs.bk
+Cargo.lock
+/target
 
 # Node / VS Code Extension
 vscode-extension/node_modules/

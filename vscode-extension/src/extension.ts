@@ -162,8 +162,10 @@ class HimoriChatProvider implements vscode.WebviewViewProvider {
                 <textarea id="input" rows="3" placeholder="Спроси Himori... (Ctrl+Enter)"></textarea>
                 <div class="controls">
                     <select id="modelSelect">
+                        <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+                        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
                         <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-                        <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
+                        <option value="gemini-flash-latest">gemini-flash-latest</option>
                     </select>
                     <label style="font-size: 11px;"><input type="checkbox" id="stuck"> Затык</label>
                     <button class="primary" onclick="send()">Send</button>

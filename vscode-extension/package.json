@@ -1,0 +1,55 @@
+{
+  "name": "himori-mentor",
+  "displayName": "Himori AI Mentor",
+  "description": "Adaptive AI programming mentor that teaches without spoilers",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onView:himori.chatView"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "himori-sidebar",
+          "title": "Himori",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "himori-sidebar": [
+        {
+          "type": "webview",
+          "id": "himori.chatView",
+          "name": "Himori Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Himori Mentor",
+      "properties": {
+        "himori.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Google AI Studio (Gemini) API Key"
+        },
+        "himori.mentorLanguage": {
+          "type": "string",
+          "default": "Russian",
+          "description": "Language Himori uses to talk to you"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

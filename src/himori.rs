@@ -42,14 +42,25 @@ pub async fn ask_gemini(
     });
 
     let client = reqwest::Client::new();
-    let res = client
-        .post(&url)
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| e.to_string())?;
+    let mut json_res = Value::Null;
 
-    let json_res: Value = res.json().await.map_err(|e| e.to_string())?;
+    // Retry up to 3 times if Google's servers are temporarily overloaded (503)
+    for attempt in 1..=3 {
+        let res = client
+            .post(&url)
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| e.to_string())?;
+
+        let status = res.status();
+        json_res = res.json().await.map_err(|e| e.to_string())?;
+
+        if status.as_u16() != 503 || attempt == 3 {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+    }
 
     // Extract Himori's reply from Gemini's response structure
     let reply = json_res["candidates"][0]["content"]["parts"][0]["text"]

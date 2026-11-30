@@ -1,2 +1,10 @@
-Cargo.lock
-/target
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / VS Code Extension
+vscode-extension/node_modules/
+vscode-extension/out/
+
+# Secrets
+.env
